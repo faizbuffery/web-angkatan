@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ORACIÓN — Web Resmi Angkatan</title>
+
+  <!-- Google Fonts: Cinzel & Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Cinzel', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            oracion: {
+              ice: '#E6F4FF',
+              sky: '#BAE3FF',
+              mid: '#7EC3F7',
+              cerulean: '#094B87',
+              navy: '#06315B',
+              silver: '#E2EDF7',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="antialiased selection:bg-[#7EC3F7] selection:text-[#06315B]">
+
+  <!-- =========================================================
+       STICKY GLASSMORPHISM NAVBAR
+       ========================================================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-3">
+      <nav class="glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between">
+        <!-- Brand Logo -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-white to-[#BAE3FF] p-1.5 shadow-inner border border-white flex items-center justify-center group-hover:scale-105 transition-transform">
+            <!-- Mini Emblem SVG -->
+            <svg viewBox="0 0 200 200" class="w-full h-full">
+              <defs>
+                <linearGradient id="navBlue" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3898EC"/>
+                  <stop offset="100%" stop-color="#094B87"/>
+                </linearGradient>
+              </defs>
+              <path d="M 38 115 A 68 68 0 1 1 162 115" fill="none" stroke="url(#navBlue)" stroke-width="9" stroke-linecap="round"/>
+              <path d="M 96 28 C 87 48, 84 68, 88 82 L 96 76 Z" fill="url(#navBlue)"/>
+              <path d="M 104 28 C 113 48, 116 68, 112 82 L 104 76 Z" fill="url(#navBlue)"/>
+              <circle cx="100" cy="105" r="16" fill="#E6F4FF" stroke="url(#navBlue)" stroke-width="6"/>
+              <path d="M 80 105 H 52 L 42 95 M 120 105 H 148 L 158 95" fill="none" stroke="url(#navBlue)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 35 125 Q 60 155 85 140 Q 65 168 35 125 Z" fill="url(#navBlue)"/>
+              <path d="M 165 125 Q 140 155 115 140 Q 135 168 165 125 Z" fill="url(#navBlue)"/>
+              <path d="M 78 148 L 100 172 L 122 148 L 100 160 Z" fill="url(#navBlue)"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg sm:text-xl tracking-[0.18em] text-[#06315B] block leading-none">ORACIÓN</span>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-[#235789]">Batch Portal</span>
+          </div>
+        </a>
+
+        <!-- Desktop Links -->
+        <div class="hidden md:flex items-center gap-1 lg:gap-2">
+          <a href="#beranda" class="nav-link active px-3.5 py-2 text-sm font-semibold text-[#06315B] hover:text-[#094B87] transition-colors">Beranda</a>
+          <a href="#filosofi" class="nav-link px-3.5 py-2 text-sm font-semibold text-[#235789] hover:text-[#06315B] transition-colors">Filosofi</a>
+          <a href="#pengurus" class="nav-link px-3.5 py-2 text-sm font-semibold text-[#235789] hover:text-[#06315B] transition-colors">Pengurus</a>
+          <a href="#anggota" class="nav-link px-3.5 py-2 text-sm font-semibold text-[#235789] hover:text-[#06315B] transition-colors">Anggota</a>
+          <a href="#galeri" class="nav-link px-3.5 py-2 text-sm font-semibold text-[#235789] hover:text-[#06315B] transition-colors">Galeri</a>
+          <a href="#menfess" class="nav-link px-3.5 py-2 text-sm font-semibold text-[#235789] hover:text-[#06315B] transition-colors">Menfess</a>
+        </div>
+
+        <!-- CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-2.5">
+          <a href="#menfess" class="hidden sm:inline-flex items-center gap-2 btn-cerulean text-xs font-semibold px-4 py-2.5 rounded-xl">
+            <i data-lucide="send" class="w-3.5 h-3.5"></i>
+            <span>Kirim Pesan</span>
+          </a>
+          <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2 rounded-xl bg-white/60 border border-white text-[#06315B] hover:bg-white transition">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden mt-2 glass-panel rounded-2xl p-4 space-y-1">
+        <a href="#beranda" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#06315B] hover:bg-white/60">Beranda</a>
+        <a href="#filosofi" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#235789] hover:bg-white/60">Filosofi Logo</a>
+        <a href="#pengurus" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#235789] hover:bg-white/60">Struktur Pengurus</a>
+        <a href="#anggota" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#235789] hover:bg-white/60">Direktori Anggota</a>
+        <a href="#galeri" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#235789] hover:bg-white/60">Galeri Kenangan</a>
+        <a href="#menfess" class="mobile-nav-item block px-4 py-2.5 rounded-xl text-sm font-semibold text-[#235789] hover:bg-white/60">Papan Menfess</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION (WITH INTERACTIVE CIRCUIT PARTICLE CANVAS)
+       ========================================================= -->
+  <section id="beranda" class="relative min-h-screen flex items-center pt-28 pb-16 overflow-hidden">
+    <!-- Interactive Canvas Background -->
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Soft Atmospheric Glow Orbs -->
+    <div class="absolute top-24 left-10 w-72 h-72 bg-white/50 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-16 right-10 w-96 h-96 bg-[#5BB5F5]/30 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+
+        <!-- Left Column: Typography & CTA -->
+        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/65 border border-white shadow-sm backdrop-blur-md">
+            <span class="w-2 h-2 rounded-full bg-[#094B87] animate-ping"></span>
+            <span class="font-mono text-xs font-semibold tracking-wider text-[#094B87] uppercase">Official Batch Portal • Est. 2026</span>
+          </div>
+
+          <div class="space-y-2">
+            <p class="text-sm sm:text-base font-semibold tracking-[0.22em] uppercase text-[#235789]">Satu Tekad • Satu Semangat • Oracion Hebat</p>
+            <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-[0.14em] text-[#06315B] emboss-text leading-tight">
+              ORACIÓN
+            </h1>
+          </div>
+
+          <p class="text-base sm:text-lg text-[#1C4975] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Ruang digital resmi angkatan <strong class="text-[#06315B]">ORACIÓN</strong> — tempat bertemunya ketulusan doa, inovasi jaringan teknologi, dan kebersamaan yang tak terputus oleh waktu maupun jarak.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#anggota" class="btn-cerulean px-7 py-3.5 rounded-2xl font-semibold text-sm sm:text-base inline-flex items-center gap-2.5">
+              <i data-lucide="users" class="w-4 h-4"></i>
+              <span>Jelajahi Anggota</span>
+            </a>
+            <a href="#filosofi" class="btn-silver px-7 py-3.5 rounded-2xl font-semibold text-sm sm:text-base inline-flex items-center gap-2.5">
+              <i data-lucide="compass" class="w-4 h-4"></i>
+              <span>Makna & Filosofi</span>
+            </a>
+          </div>
+
+          <!-- Glassmorphic Stats Strip -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-5 pt-4 max-w-xl mx-auto lg:mx-0">
+            <div class="glass-panel rounded-2xl p-3.5 sm:p-4 text-center">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-[#06315B]">97</div>
+              <div class="text-xs font-medium text-[#235789] mt-0.5">Anggota Aktif</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-3.5 sm:p-4 text-center">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-[#094B87]">00</div>
+              <div class="text-xs font-medium text-[#235789] mt-0.5">Divisi Sinergi</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-3.5 sm:p-4 text-center">
+              <div class="font-display text-2xl sm:text-3xl font-bold text-[#06315B]">∞</div>
+              <div class="text-xs font-medium text-[#235789] mt-0.5">Ikatan Kebersamaan</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Custom Embossed Vector Emblem Showcase -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-[380px] sm:max-w-[430px] aspect-square flex items-center justify-center">
+            <!-- Rotating Subtle Halo Ring -->
+            <div class="absolute inset-4 rounded-full border border-dashed border-[#094B87]/25 animate-[spin_45s_linear_infinite]"></div>
+            <div class="absolute inset-10 rounded-full bg-gradient-to-tr from-white/70 via-[#BAE3FF]/40 to-white/80 backdrop-blur-md border border-white shadow-[0_20px_50px_rgba(9,75,135,0.18)]"></div>
+
+            <!-- Detailed Custom SVG Emblem matching the ORACIÓN Logo -->
+            <svg viewBox="0 0 400 430" class="relative z-10 w-[86%] h-[86%] emblem-float drop-shadow-[0_12px_18px_rgba(6,49,91,0.22)]" role="img" aria-label="Logo Resmi Angkatan ORACIÓN">
+              <defs>
+                <linearGradient id="skyMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#DDF1FF"/>
+                  <stop offset="45%" stop-color="#98D2FA"/>
+                  <stop offset="100%" stop-color="#4AA8F0"/>
+                </linearGradient>
+                <linearGradient id="deepStroke" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#1A6BB5"/>
+                  <stop offset="100%" stop-color="#06315B"/>
+                </linearGradient>
+                <radialGradient id="silverOrb" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="55%" stop-color="#DCE8F2"/>
+                  <stop offset="100%" stop-color="#9CB4C9"/>
+                </radialGradient>
+                <filter id="bevelShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#06315B" flood-opacity="0.35"/>
+                </filter>
+              </defs>
+
+              <g filter="url(#bevelShadow)">
+                <!-- Outer Crescent Circle Arch -->
+                <path d="M 88 212 A 118 118 0 1 1 312 212 C 304 140, 258 84, 200 84 C 142 84, 96 140, 88 212 Z"
+                      fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3.5"/>
+
+                <!-- Praying Hands Silhouette (Top Center) -->
+                <path d="M 196 52 C 185 78, 176 112, 162 135 C 156 144, 166 153, 175 147 L 196 131 Z"
+                      fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3.5" stroke-linejoin="round"/>
+                <path d="M 204 52 C 215 78, 224 112, 238 135 C 244 144, 234 153, 225 147 L 204 131 Z"
+                      fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3.5" stroke-linejoin="round"/>
+
+                <!-- Central Silver-Blue Orb & Stem -->
+                <rect x="195" y="212" width="10" height="32" rx="3" fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3"/>
+                <circle cx="200" cy="184" r="32" fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3.5"/>
+                <circle cx="200" cy="184" r="21" fill="url(#silverOrb)" stroke="url(#deepStroke)" stroke-width="2.5"/>
+
+                <!-- Left Circuitry Branches & Nodes -->
+                <g fill="none" stroke="url(#deepStroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M 183 245 V 205 L 154 176 H 134"/>
+                  <path d="M 173 245 V 214 L 142 188 H 112"/>
+                  <path d="M 163 245 V 222 L 130 202 H 94"/>
+                  <path d="M 153 245 V 230 L 122 218 H 104"/>
+                </g>
+                <!-- Left Circuit Nodes -->
+                <g fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3">
+                  <circle cx="130" cy="176" r="5.5"/>
+                  <circle cx="108" cy="188" r="5.5"/>
+                  <circle cx="90" cy="202" r="5.5"/>
+                  <circle cx="100" cy="218" r="5.5"/>
+                </g>
+
+                <!-- Right Circuitry Branches & Nodes -->
+                <g fill="none" stroke="url(#deepStroke)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M 217 245 V 205 L 246 176 H 266"/>
+                  <path d="M 227 245 V 214 L 258 188 H 288"/>
+                  <path d="M 237 245 V 222 L 270 202 H 306"/>
+                  <path d="M 247 245 V 230 L 278 218 H 296"/>
+                </g>
+                <!-- Right Circuit Nodes -->
+                <g fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3">
+                  <circle cx="270" cy="176" r="5.5"/>
+                  <circle cx="292" cy="188" r="5.5"/>
+                  <circle cx="310" cy="202" r="5.5"/>
+                  <circle cx="300" cy="218" r="5.5"/>
+                </g>
+
+                <!-- Left Unified Human Figure -->
+                <circle cx="122" cy="238" r="12" fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3.2"/>
+                <path d="M 80 215 C 88 265, 132 296, 178 274 C 150 264, 135 256, 122 256 C 102 256, 90 238, 80 215 Z"
+                      fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3.2" stroke-linejoin="round"/>
+
+                <!-- Right Unified Human Figure -->
+                <circle cx="278" cy="238" r="12" fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3.2"/>
+                <path d="M 320 215 C 312 265, 268 296, 222 274 C 250 264, 265 256, 278 256 C 298 256, 310 238, 320 215 Z"
+                      fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3.2" stroke-linejoin="round"/>
+
+                <!-- Bottom Center Unified Human Figure -->
+                <circle cx="200" cy="264" r="12" fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3.2"/>
+                <path d="M 164 262 L 200 288 L 236 262 L 210 302 V 326 H 190 V 302 Z"
+                      fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="3.2" stroke-linejoin="round"/>
+
+                <!-- ORACIÓN Typography -->
+                <text x="200" y="384" text-anchor="middle" font-family="Cinzel, serif" font-weight="800" font-size="48" letter-spacing="6"
+                      fill="url(#skyMetal)" stroke="url(#deepStroke)" stroke-width="2.6">
+                  ORACIÓN
+                </text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FILOSOFI LOGO & IDENTITAS SECTION
+       ========================================================= -->
+  <section id="filosofi" class="py-20 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#094B87] bg-white/60 border border-white px-4 py-1.5 rounded-full">
+          Makna & Identitas Visual
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#06315B] mt-4 tracking-wide">
+          Filosofi Lambang ORACIÓN
+        </h2>
+        <p class="text-[#1C4975] mt-3 text-sm sm:text-base leading-relaxed">
+          Setiap garis, simpul sirkuit, dan nuansa biru langit pada logo kami merepresentasikan nilai spiritualitas, kecerdasan teknologi, dan persaudaraan angkatan.
+        </p>
+      </div>
+
+      <!-- 4 Philosophy Cards Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-7 reveal flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-white to-[#BAE3FF] border border-white flex items-center justify-center text-[#094B87] shadow-sm mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="sparkles" class="w-6 h-6"></i>
+            </div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#094B87]">01 • Spiritual</span>
+            <h3 class="font-display text-xl font-bold text-[#06315B] mt-1 mb-2.5">Tangan Berdoa</h3>
+            <p class="text-sm text-[#1C4975] leading-relaxed">
+              Berasal dari kata <em>Oración</em> (doa), siluet tangan di puncak emblem melambangkan kerendahan hati, rasa syukur, dan pengharapan agar setiap langkah angkatan senantiasa diberkahi.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/60 flex items-center justify-between text-xs font-semibold text-[#094B87]">
+            <span>Pengharapan & Etika</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-7 reveal flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-white to-[#BAE3FF] border border-white flex items-center justify-center text-[#094B87] shadow-sm mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#094B87]">02 • Inovasi</span>
+            <h3 class="font-display text-xl font-bold text-[#06315B] mt-1 mb-2.5">Jalur Sirkuit Digital</h3>
+            <p class="text-sm text-[#1C4975] leading-relaxed">
+              Cabang sirkuit simetris dengan delapan simpul melambangkan pemikiran sistematis, adaptasi era teknologi modern, serta konektivitas ide antar anggota di berbagai bidang.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/60 flex items-center justify-between text-xs font-semibold text-[#094B87]">
+            <span>Konektivitas & Logika</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-7 reveal flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-white to-[#BAE3FF] border border-white flex items-center justify-center text-[#094B87] shadow-sm mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="orbit" class="w-6 h-6"></i>
+            </div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#094B87]">03 • Inti Visi</span>
+            <h3 class="font-display text-xl font-bold text-[#06315B] mt-1 mb-2.5">Orb Perak & Lengkung</h3>
+            <p class="text-sm text-[#1C4975] leading-relaxed">
+              Inti lingkaran perak metalik di pusat emblem mencerminkan kejernihan visi, integritas, dan ketangguhan karakter yang dinaungi oleh busur pelindung persatuan.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/60 flex items-center justify-between text-xs font-semibold text-[#094B87]">
+            <span>Integritas & Fokus</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="glass-panel rounded-3xl p-6 sm:p-7 reveal flex flex-col justify-between group">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-white to-[#BAE3FF] border border-white flex items-center justify-center text-[#094B87] shadow-sm mb-5 group-hover:scale-110 transition-transform">
+              <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+            </div>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-[#094B87]">04 • Solidaritas</span>
+            <h3 class="font-display text-xl font-bold text-[#06315B] mt-1 mb-2.5">Tiga Figur Menyatu</h3>
+            <p class="text-sm text-[#1C4975] leading-relaxed">
+              Tiga figur manusia yang saling menopang di bagian dasar menggambarkan kebersamaan inklusif—tumbuh bersama, saling merangkul, dan melangkah menuju masa depan.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/60 flex items-center justify-between text-xs font-semibold text-[#094B87]">
+            <span>Persaudaraan Abadi</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Color Palette & Motto Strip -->
+      <div class="mt-8 glass-panel rounded-3xl p-6 sm:p-8 reveal flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="text-center lg:text-left">
+          <span class="font-mono text-xs uppercase tracking-widest text-[#094B87] font-semibold">Palet Warna Resmi Logo</span>
+          <h4 class="font-display text-xl font-bold text-[#06315B] mt-1">Harmoni Langit Cerah, Perak Metalik & Cerulean</h4>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <div class="flex items-center gap-2.5 bg-white/70 px-3.5 py-2 rounded-2xl border border-white">
+            <span class="w-6 h-6 rounded-lg bg-[#E6F4FF] border border-[#98D2FA]"></span>
+            <div class="text-xs"><strong class="block text-[#06315B]">Ice Sky</strong><span class="font-mono text-[11px] text-[#235789]">#E6F4FF</span></div>
+          </div>
+          <div class="flex items-center gap-2.5 bg-white/70 px-3.5 py-2 rounded-2xl border border-white">
+            <span class="w-6 h-6 rounded-lg bg-[#7EC3F7] border border-white"></span>
+            <div class="text-xs"><strong class="block text-[#06315B]">Oración Blue</strong><span class="font-mono text-[11px] text-[#235789]">#7EC3F7</span></div>
+          </div>
+          <div class="flex items-center gap-2.5 bg-white/70 px-3.5 py-2 rounded-2xl border border-white">
+            <span class="w-6 h-6 rounded-lg bg-gradient-to-br from-white to-[#B8CDE0] border border-white"></span>
+            <div class="text-xs"><strong class="block text-[#06315B]">Metallic Silver</strong><span class="font-mono text-[11px] text-[#235789]">#DCE8F2</span></div>
+          </div>
+          <div class="flex items-center gap-2.5 bg-white/70 px-3.5 py-2 rounded-2xl border border-white">
+            <span class="w-6 h-6 rounded-lg bg-[#094B87] border border-white"></span>
+            <div class="text-xs"><strong class="block text-[#06315B]">Deep Cerulean</strong><span class="font-mono text-[11px] text-[#235789]">#094B87</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       STRUKTUR PENGURUS INTI SECTION
+       ========================================================= -->
+  <section id="pengurus" class="py-20 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#094B87] bg-white/60 border border-white px-4 py-1.5 rounded-full">
+          Badan Pengurus Harian
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#06315B] mt-4 tracking-wide">
+          Pengurus Inti Angkatan
+        </h2>
+        <p class="text-[#1C4975] mt-3 text-sm sm:text-base">
+          Garda koordinasi yang merawat komunikasi, merancang agenda kebersamaan, dan menjaga ritme kolaborasi seluruh anggota ORACIÓN.
+        </p>
+      </div>
+
+      <!-- Core Leadership Grid (Rendered by JS) -->
+      <div id="pengurusGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DIREKTORI ANGGOTA SECTION (SEARCH + DIVISION FILTER + MODAL)
+       ========================================================= -->
+  <section id="anggota" class="py-20 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <span class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#094B87] bg-white/60 border border-white px-4 py-1.5 rounded-full">
+            Keluarga Besar ORACIÓN
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#06315B] mt-4 tracking-wide">
+            Direktori Anggota
+          </h2>
+          <p class="text-[#1C4975] mt-2 text-sm sm:text-base max-w-2xl">
+            Kenali setiap wajah di balik ORACIÓN. Gunakan pencarian atau filter divisi, lalu klik kartu untuk melihat kutipan dan profil lengkap.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="w-full lg:w-80 relative">
+          <i data-lucide="search" class="w-4 h-4 text-[#094B87] absolute left-4 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="memberSearch"
+            placeholder="Cari nama, panggilan, atau kota..."
+            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-white/75 border border-white text-sm text-[#06315B] placeholder-[#4B79A6] focus:outline-none focus:ring-2 focus:ring-[#094B87]/40 backdrop-blur-md shadow-sm"
+          />
+        </div>
+      </div>
+
+      <!-- Filter Pills -->
+      <div id="divisionFilters" class="flex flex-wrap items-center gap-2.5 mb-8 reveal">
+        <button data-filter="ALL" class="filter-pill active px-4 py-2 rounded-xl text-xs font-semibold bg-white/65 border border-white text-[#06315B]">
+          Semua Anggota
+        </button>
+        <button data-filter="Inti" class="filter-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white/65 border border-white text-[#235789]">
+          Pengurus Inti
+        </button>
+        <button data-filter="Riset & Teknologi" class="filter-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white/65 border border-white text-[#235789]">
+          Riset & Teknologi
+        </button>
+        <button data-filter="Kreatif & Media" class="filter-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white/65 border border-white text-[#235789]">
+          Kreatif & Media
+        </button>
+        <button data-filter="Relasi & Acara" class="filter-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white/65 border border-white text-[#235789]">
+          Relasi & Acara
+        </button>
+        <button data-filter="Logistik & Kesejahteraan" class="filter-pill px-4 py-2 rounded-xl text-xs font-semibold bg-white/65 border border-white text-[#235789]">
+          Logistik & Kesejahteraan
+        </button>
+      </div>
+
+      <!-- Members Grid -->
+      <div id="membersGrid" class="grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="emptyMembersState" class="hidden glass-panel rounded-3xl p-12 text-center mt-6">
+        <i data-lucide="user-x" class="w-10 h-10 text-[#094B87] mx-auto mb-3"></i>
+        <h3 class="font-display text-lg font-bold text-[#06315B]">Anggota Tidak Ditemukan</h3>
+        <p class="text-sm text-[#235789] mt-1">Coba kata kunci pencarian lain atau pilih kategori "Semua Anggota".</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       GALERI KENANGAN SECTION (WITH LIGHTBOX)
+       ========================================================= -->
+  <section id="galeri" class="py-20 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#094B87] bg-white/60 border border-white px-4 py-1.5 rounded-full">
+          Arsip Momen & Cerita
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#06315B] mt-4 tracking-wide">
+          Galeri Kenangan
+        </h2>
+        <p class="text-[#1C4975] mt-3 text-sm sm:text-base">
+          Potret perjalanan awal, malam keakraban, diskusi proyek, dan setiap tawa yang merangkai kisah ORACIÓN.
+        </p>
+      </div>
+
+      <!-- Gallery Grid (Rendered by JS) -->
+      <div id="galleryGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       PAPAN MENFESS / ANONYMOUS MESSAGE BOARD
+       ========================================================= -->
+  <section id="menfess" class="py-20 sm:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#094B87] bg-white/60 border border-white px-4 py-1.5 rounded-full">
+          Suara & Apresiasi Angkatan
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#06315B] mt-4 tracking-wide">
+          Papan Menfess ORACIÓN
+        </h2>
+        <p class="text-[#1C4975] mt-3 text-sm sm:text-base">
+          Titipkan salam hangat, doa terbaik, atau pesan penyemangat untuk rekan seperjuanganmu secara anonim maupun bernama.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Form Card -->
+        <div class="lg:col-span-5 glass-panel rounded-3xl p-6 sm:p-8 reveal">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-10 h-10 rounded-xl bg-[#094B87] text-white flex items-center justify-center">
+              <i data-lucide="message-square-plus" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-lg font-bold text-[#06315B]">Tulis Pesan Baru</h3>
+              <p class="text-xs text-[#235789]">Pesanmu langsung tampil di dinding angkatan</p>
+            </div>
+          </div>
+
+          <form id="menfessForm" class="space-y-4">
+            <div>
+              <label for="senderInput" class="block text-xs font-semibold text-[#06315B] mb-1.5">Dari (Opsional — kosongkan untuk Anonim)</label>
+              <input
+                type="text"
+                id="senderInput"
+                maxlength="35"
+                placeholder="Contoh: Pengagum Rahasia / Anggota Ristek"
+                class="w-full px-4 py-2.5 rounded-xl bg-white/80 border border-white text-sm text-[#06315B] placeholder-[#5A85AF] focus:outline-none focus:ring-2 focus:ring-[#094B87]/40"
+              />
+            </div>
+
+            <div>
+              <label for="recipientInput" class="block text-xs font-semibold text-[#06315B] mb-1.5">Untuk Siapa *</label>
+              <input
+                type="text"
+                id="recipientInput"
+                required
+                maxlength="40"
+                placeholder="Contoh: Seluruh ORACIÓN / Divisi Kreatif"
+                class="w-full px-4 py-2.5 rounded-xl bg-white/80 border border-white text-sm text-[#06315B] placeholder-[#5A85AF] focus:outline-none focus:ring-2 focus:ring-[#094B87]/40"
+              />
+            </div>
+
+            <div>
+              <label for="messageInput" class="block text-xs font-semibold text-[#06315B] mb-1.5">Isi Pesan / Doa *</label>
+              <textarea
+                id="messageInput"
+                rows="4"
+                required
+                maxlength="280"
+                placeholder="Tuliskan apresiasi, semangat kuliah, atau doa terbaikmu..."
+                class="w-full px-4 py-2.5 rounded-xl bg-white/80 border border-white text-sm text-[#06315B] placeholder-[#5A85AF] focus:outline-none focus:ring-2 focus:ring-[#094B87]/40 resize-none"
+              ></textarea>
+              <div class="flex justify-between text-[11px] text-[#235789] mt-1 font-mono">
+                <span>Tetap sopan & suportif</span>
+                <span id="charCount">0 / 280</span>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full btn-cerulean py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span>Kirim ke Papan Menfess</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Messages Wall -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center justify-between px-1">
+            <span class="text-xs font-mono font-semibold uppercase tracking-wider text-[#094B87]">
+              Kiriman Terbaru (<span id="menfessTotal">0</span>)
+            </span>
+            <button id="resetMenfessBtn" class="text-xs font-medium text-[#235789] hover:text-[#06315B] underline underline-offset-4">
+              Reset Default
+            </button>
+          </div>
+          <div id="menfessFeed" class="grid sm:grid-cols-2 gap-4 max-h-[540px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       FOOTER
+       ========================================================= -->
+  <footer class="pt-12 pb-10 border-t border-white/60 bg-white/30 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-white to-[#BAE3FF] border border-white flex items-center justify-center font-display font-bold text-[#06315B]">
+            O
+          </div>
+          <div>
+            <span class="font-display font-bold tracking-[0.2em] text-[#06315B] block">ORACIÓN</span>
+            <span class="text-xs text-[#235789]">Satu Doa, Satu Koneksi, Satu Keluarga.</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#beranda" aria-label="Instagram" class="w-10 h-10 rounded-xl bg-white/70 border border-white flex items-center justify-center text-[#094B87] hover:bg-[#094B87] hover:text-white transition">
+            <i data-lucide="instagram" class="w-4 h-4"></i>
+          </a>
+          <a href="#beranda" aria-label="GitHub" class="w-10 h-10 rounded-xl bg-white/70 border border-white flex items-center justify-center text-[#094B87] hover:bg-[#094B87] hover:text-white transition">
+            <i data-lucide="github" class="w-4 h-4"></i>
+          </a>
+          <a href="#beranda" aria-label="Mail" class="w-10 h-10 rounded-xl bg-white/70 border border-white flex items-center justify-center text-[#094B87] hover:bg-[#094B87] hover:text-white transition">
+            <i data-lucide="mail" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/50 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#235789]">
+        <p>© 2026 Angkatan ORACIÓN. Hak Cipta Dilindungi.</p>
+        <p class="font-mono">Crafted with Sky Blue, Silver & Cerulean Spirit</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       MEMBER DETAIL MODAL
+       ========================================================= -->
+  <div id="memberModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#06315B]/45 backdrop-blur-sm">
+    <div class="glass-panel bg-white/90 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl transform transition-all">
+      <button id="closeMemberModal" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-white/80 border border-[#BAE3FF] flex items-center justify-center text-[#06315B] hover:bg-[#094B87] hover:text-white transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <div id="memberModalContent"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GALLERY LIGHTBOX MODAL
+       ========================================================= -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#06315B]/75 backdrop-blur-md">
+    <div class="max-w-3xl w-full glass-panel bg-white/90 rounded-3xl overflow-hidden shadow-2xl relative">
+      <button id="closeLightbox" aria-label="Tutup Galeri" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-xl bg-white/90 text-[#06315B] flex items-center justify-center shadow hover:bg-[#094B87] hover:text-white transition">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <div id="lightboxContent"></div>
+    </div>
+  </div>
+
+  <!-- Data & Application Logic -->
+  <script src="js/data.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

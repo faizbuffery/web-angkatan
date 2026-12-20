@@ -1,0 +1,7 @@
+oracion-web/
+├── index.html
+├── css/
+│   └── style.css
+└── js/
+    ├── data.js
+    └── script.js
