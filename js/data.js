@@ -8,7 +8,7 @@ const PENGURUS_DATA = [
     initials: "isi"
   },
   {
-    name: "Budi",
+    name: "hhhhhhhhh",
     role: "pdd",
     tag: "Co-Leader",
     quote: "isi",
