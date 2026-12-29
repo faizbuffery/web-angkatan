@@ -12,8 +12,8 @@ const PENGURUS_DATA = [
     role: "Wakil Ketua Angkatan",
     tag: "Co-Leader",
     quote: "isi",
-    ig: "@isi",
-    initials: "isi"
+    ig: "@Deandi Daffa Luthfiadi",
+    initials: "dulu"
   },
   {
     name: "isi",
