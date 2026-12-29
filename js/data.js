@@ -1,6 +1,6 @@
 const PENGURUS_DATA = [
   {
-    name: "Raymound Muhamad Gibran",
+    name: "Raymond Muhammad Gibran",
     role: "Ketua Angkatan",
     tag: "Leader",
     quote: "isi",
@@ -9,7 +9,7 @@ const PENGURUS_DATA = [
   },
   {
     name: "Deandi Daffa Luthfiadi",
-    role: "Wakil Ketua Angkatan",
+    role: "pdd",
     tag: "Co-Leader",
     quote: "isi",
     ig: "@Deandi Daffa Luthfiadi",
