@@ -8,9 +8,9 @@ const PENGURUS_DATA = [
     initials: "isi"
   },
   {
-    name: "isi",
-    role: "Wakil Ketua Angkatan",
-    tag: "Co-Leader",
+    name: "Deandi Daffa Luthfiadi",
+    role: "PDD",
+    tag: "PDD",
     quote: "isi",
     ig: "@isi",
     initials: "isi"
