@@ -34,7 +34,7 @@ const PENGURUS_DATA = [
 ];
 
 const MEMBERS_DATA = [
-  { name: "M. Faiz Adi Buffery", nickname: "Faiz", division: "anggota", role: "anggota", city: "Pontianak", ig: "@faizbuffery_", quote: "Seberat apa pun masalahmu, bukan masalahku." },
+  { name: "M. Faiz Adi ", nickname: "Faiz", division: "anggota", role: "anggota", city: "Pontianak", ig: "@faizbuffery_", quote: "Seberat apa pun masalahmu, bukan masalahku." },
   
 ];
 
